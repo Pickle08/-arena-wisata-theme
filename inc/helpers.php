@@ -35,3 +35,15 @@ function arena_date_id($ymd)
 
     return gmdate('j', $ts) . ' ' . $months[(int) gmdate('n', $ts)] . ' ' . gmdate('Y', $ts);
 }
+
+/**
+ * Name of the first term of a taxonomy for a post ('' if none).
+ */
+function arena_first_term($post_id, $taxonomy)
+{
+    $terms = get_the_terms($post_id, $taxonomy);
+    if (empty($terms) || is_wp_error($terms)) {
+        return '';
+    }
+    return $terms[0]->name;
+}
