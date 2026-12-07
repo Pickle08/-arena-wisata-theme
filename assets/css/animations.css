@@ -1,0 +1,8 @@
+/* Accordion: smooth open/close via grid-template-rows 0fr -> 1fr */
+.accordion__panel {
+    transition: grid-template-rows 0.3s ease;
+}
+.accordion__chevron {
+    display: inline-flex;
+    transition: transform 0.3s ease;
+}
