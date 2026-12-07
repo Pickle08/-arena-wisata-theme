@@ -22,4 +22,12 @@
             }
         });
     }
+    // Catalog: submit the filter form as soon as a dropdown changes
+    document.querySelectorAll("select[data-autosubmit]").forEach((select) => {
+        select.addEventListener("change", () => {
+            if (select.form) {
+                select.form.submit();
+            }
+        });
+    });
 })();
