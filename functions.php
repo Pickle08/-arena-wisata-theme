@@ -11,6 +11,8 @@ define('ARENA_THEME_DIR', get_template_directory());
 define('ARENA_THEME_URI', get_template_directory_uri());
 
 require_once ARENA_THEME_DIR . '/inc/post-types.php';
+require_once ARENA_THEME_DIR . '/inc/helpers.php';
+require_once ARENA_THEME_DIR . '/inc/seeder.php';
 
 /**
  * Theme supports, menus, image sizes.
