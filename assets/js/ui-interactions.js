@@ -79,4 +79,195 @@
 
         targets.forEach((_, section) => observer.observe(section));
     }
+
+    // Multi-step registration form (client side; submit is wired to the backend later)
+    const form = document.querySelector("[data-multistep]");
+    if (form) {
+        const steps = Array.from(form.querySelectorAll("[data-step]"));
+        const last = steps.length - 1;
+        const btnPrev = form.querySelector("[data-prev]");
+        const btnNext = form.querySelector("[data-next]");
+        const btnSubmit = form.querySelector("[data-submit]");
+        const segs = document.querySelectorAll(".progress__seg");
+        const textEl = document.querySelector("[data-progress-text]");
+        const nameEl = document.querySelector("[data-progress-name]");
+        const summary = form.querySelector("[data-summary]");
+        let current = 0;
+
+        const phoneOk = (v) =>
+            /^(\+62|62|0)8\d{7,12}$/.test(v.replace(/[\s-]/g, ""));
+
+        const getError = (field) => {
+            const v = field.value.trim();
+            const label = field.dataset.label || "Kolom ini";
+
+            if (field.required && v === "") {
+                return `${label} wajib diisi.`;
+            }
+            if (v === "") {
+                return "";
+            }
+            if (field.type === "email" && field.validity.typeMismatch) {
+                return "Format email tidak valid. Contoh: nama@perusahaan.com";
+            }
+            if (field.dataset.validate === "phone" && !phoneOk(v)) {
+                return "Nomor WhatsApp tidak valid. Contoh: 081234567890";
+            }
+            if (field.type === "number") {
+                if (field.validity.badInput || field.validity.stepMismatch) {
+                    return `${label} harus berupa bilangan bulat.`;
+                }
+                if (
+                    field.validity.rangeUnderflow ||
+                    field.validity.rangeOverflow
+                ) {
+                    return `${label} harus antara ${field.min} dan ${field.max}.`;
+                }
+            }
+            if (field.type === "date" && field.validity.rangeUnderflow) {
+                return "Tanggal tidak boleh sebelum hari ini.";
+            }
+            return "";
+        };
+
+        const setError = (field, message) => {
+            const wrap = field.closest(".field");
+            const out = document.getElementById(`${field.id}-error`);
+            if (out) {
+                out.textContent = message;
+                out.hidden = message === "";
+            }
+            field.setAttribute("aria-invalid", message ? "true" : "false");
+            if (wrap) {
+                wrap.classList.toggle("is-invalid", message !== "");
+            }
+        };
+
+        const shake = (field) => {
+            const wrap = field.closest(".field");
+            if (!wrap) {
+                return;
+            }
+            wrap.classList.remove("is-shaking");
+            void wrap.offsetWidth; // restart the animation
+            wrap.classList.add("is-shaking");
+            wrap.addEventListener(
+                "animationend",
+                () => wrap.classList.remove("is-shaking"),
+                { once: true },
+            );
+        };
+
+        // Returns the first invalid field of a step (or null). Shows every error in that step.
+        const validateStep = (index) => {
+            let firstBad = null;
+            steps[index]
+                .querySelectorAll("input, select, textarea")
+                .forEach((field) => {
+                    const msg = getError(field);
+                    setError(field, msg);
+                    if (msg) {
+                        shake(field);
+                        if (!firstBad) {
+                            firstBad = field;
+                        }
+                    }
+                });
+            return firstBad;
+        };
+
+        // Clear/refresh an error while the user fixes the field
+        form.addEventListener("input", (e) => {
+            const field = e.target;
+            if (
+                field.getAttribute &&
+                field.getAttribute("aria-invalid") === "true"
+            ) {
+                setError(field, getError(field));
+            }
+        });
+
+        const buildSummary = () => {
+            summary.textContent = "";
+            form.querySelectorAll("[data-label]").forEach((f) => {
+                let val = f.value.trim();
+                if (f.tagName === "SELECT") {
+                    val = f.value === "" ? "" : f.options[f.selectedIndex].text;
+                }
+                if (f.type === "date" && val) {
+                    val = new Date(`${val}T00:00:00`).toLocaleDateString(
+                        "id-ID",
+                        { day: "numeric", month: "long", year: "numeric" },
+                    );
+                }
+                const dt = document.createElement("dt");
+                const dd = document.createElement("dd");
+                dt.textContent = f.dataset.label;
+                dd.textContent = val || "-"; // textContent: user input is never parsed as HTML
+                summary.append(dt, dd);
+            });
+        };
+
+        const goTo = (index, direction, focusField) => {
+            steps[current].hidden = true;
+            current = index;
+
+            const step = steps[current];
+            step.classList.remove("is-in-forward", "is-in-back");
+            step.classList.add(
+                direction === "back" ? "is-in-back" : "is-in-forward",
+            );
+            step.hidden = false;
+
+            segs.forEach((seg, i) =>
+                seg.classList.toggle("is-done", i <= current),
+            );
+            textEl.textContent = `Langkah ${current + 1} dari ${steps.length}`;
+            nameEl.textContent = step.dataset.name;
+
+            btnPrev.hidden = current === 0;
+            btnNext.hidden = current === last;
+            btnSubmit.hidden = current !== last;
+
+            if (current === last) {
+                buildSummary();
+            }
+
+            (focusField || step.querySelector(".step__title")).focus({
+                preventScroll: false,
+            });
+        };
+
+        btnPrev.addEventListener("click", () => goTo(current - 1, "back"));
+
+        form.addEventListener("submit", (e) => {
+            e.preventDefault();
+
+            if (current < last) {
+                const bad = validateStep(current);
+                if (bad) {
+                    bad.focus();
+                    return;
+                }
+                goTo(current + 1, "forward");
+                return;
+            }
+
+            for (let i = 0; i <= last; i++) {
+                const bad = validateStep(i);
+                if (bad) {
+                    if (i === current) {
+                        bad.focus();
+                    } else {
+                        goTo(i, "back", bad);
+                    }
+                    return;
+                }
+            }
+
+            // All steps valid. Sending to the backend is added in the next step.
+        });
+
+        btnNext.addEventListener("click", () => form.requestSubmit());
+    }
 })();

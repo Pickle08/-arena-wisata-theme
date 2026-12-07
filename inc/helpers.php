@@ -203,3 +203,69 @@ function arena_related_ids($post_id, $count = 3)
 
     return $ids;
 }
+
+/**
+ * Render one form field (label + control + error slot).
+ * Types: text, email, tel, number, date, select, textarea.
+ * The id doubles as the field name; data-label feeds the JS summary and errors.
+ */
+function arena_form_field(array $a)
+{
+    $a = wp_parse_args(
+        $a,
+        array(
+            'id' => '',
+            'label' => '',
+            'type' => 'text',
+            'value' => '',
+            'placeholder' => '',
+            'required' => false,
+            'options' => array(),
+            'attrs' => array(),
+            'wide' => false,
+        )
+    );
+
+    $id = $a['id'];
+    $attrs = array(
+        'id' => $id,
+        'name' => $id,
+        'data-label' => $a['label'],
+        'aria-describedby' => $id . '-error',
+    );
+    if ($a['placeholder'] && 'select' !== $a['type']) {
+        $attrs['placeholder'] = $a['placeholder'];
+    }
+    $attrs = array_merge($attrs, $a['attrs']);
+
+    $attr_html = '';
+    foreach ($attrs as $k => $v) {
+        $attr_html .= ' ' . esc_attr($k) . '="' . esc_attr($v) . '"';
+    }
+    if ($a['required']) {
+        $attr_html .= ' required';
+    }
+
+    echo '<div class="field' . ($a['wide'] ? ' field--wide' : '') . '">';
+    echo '<label for="' . esc_attr($id) . '">' . esc_html($a['label']);
+    if ($a['required']) {
+        echo ' <span class="req" aria-hidden="true">*</span>';
+    }
+    echo '</label>';
+
+    if ('select' === $a['type']) {
+        echo '<select' . $attr_html . '>'; // phpcs:ignore WordPress.Security.EscapeOutput
+        echo '<option value="">' . esc_html($a['placeholder'] ? $a['placeholder'] : 'Pilih') . '</option>';
+        foreach ($a['options'] as $slug => $name) {
+            echo '<option value="' . esc_attr($slug) . '"' . selected($a['value'], $slug, false) . '>' . esc_html($name) . '</option>'; // phpcs:ignore WordPress.Security.EscapeOutput
+        }
+        echo '</select>';
+    } elseif ('textarea' === $a['type']) {
+        echo '<textarea rows="4"' . $attr_html . '>' . esc_textarea($a['value']) . '</textarea>'; // phpcs:ignore WordPress.Security.EscapeOutput
+    } else {
+        echo '<input type="' . esc_attr($a['type']) . '" value="' . esc_attr($a['value']) . '"' . $attr_html . '>'; // phpcs:ignore WordPress.Security.EscapeOutput
+    }
+
+    echo '<p class="field__error" id="' . esc_attr($id) . '-error" hidden></p>';
+    echo '</div>';
+}
