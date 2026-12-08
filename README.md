@@ -110,9 +110,8 @@ Saya memakai Claude (Anthropic) sepanjang pengerjaan.
 
 **Saya kerjakan, perbaiki, dan uji sendiri:**
 
-- Setup lingkungan (Laragon, WordPress, database lewat CLI) beserta masalah path dan instalasi yang muncul. `[ISI: konfirmasi/tambah detail]`
-- Debugging bug saat pengujian, misalnya `fetch(form.action)` yang menghasilkan `[object HTMLInputElement]` karena ada `<input name="action">`; saya menemukannya dari tab Network dan memperbaikinya dengan `form.getAttribute('action')`.
-- Pengujian fungsional: alur lengkap, nonce, honeypot, dan validasi server. `[ISI: konfirmasi hanya yang benar-benar sudah dites]`
-- Penyesuaian responsive dan QA aksesibilitas. `[ISI: tulis perubahan nyata yang lu buat setelah QA]`
-- Review kode dan pemahaman tiap bagian. `[ISI: bagian yang sudah lu baca dan pahami]`
-- Riwayat commit bertahap di repo ini mencerminkan urutan kerja.
+- Setup lingkungan: Laragon, WordPress, dan database lewat CLI. Quick app Laragon gagal mengunduh WordPress (folder `arena` kosong), jadi saya instal manual: unduh WordPress, gabungkan folder yang bentrok dengan `cp`, lalu buat database lewat MySQL CLI 8.4. Saya juga menemukan bahwa PHP CLI (8.2.12) berbeda dari PHP web server (8.3.26), dan memakai versi web server untuk dokumentasi.
+- Verifikasi aktivasi theme dan seeder: 30 pelatihan, menu, dan halaman terbentuk. Saya menjalankan `php -l` pada file PHP dan memantau `debug.log`.
+- Debugging pengiriman form: request AJAX gagal dengan 404. Dari tab Network saya menangkap URL request yang salah (`.../[object HTMLInputElement]`). Penyebabnya (`<input name="action">` menimpa properti `form.action`) dijelaskan AI; saya menerapkan `form.getAttribute('action')` dan memverifikasi bahwa form berhasil terkirim.
+- Mengelola repository: memperbaiki nama repo dan remote, serta identitas git agar commit terhubung ke akun GitHub saya.
+- Riwayat commit bertahap mencerminkan urutan kerja.
