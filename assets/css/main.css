@@ -244,36 +244,33 @@ p {
 }
 .site-footer__badges {
     display: flex;
-    gap: 40px;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 24px 40px;
     margin-top: 24px;
 }
 .site-footer__label {
     font-size: 14px;
     margin-bottom: 8px;
 }
-.badge-pill {
-    display: inline-block;
-    padding: 12px 20px;
-    border-radius: 999px;
-    background: #fff;
-    color: #0a7a2f;
-    font-size: 12px;
-    font-weight: 800;
-}
-.badge-circle {
+.badge-logo {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 48px;
+    vertical-align: middle;
+}
+.badge-logo img {
+    display: block;
+    width: auto;
+    height: 100%;
+    object-fit: contain;
+}
+.badge-logo--pill {
     height: 48px;
+}
+.badge-logo--circle {
+    height: 56px;
     margin-right: 8px;
-    border-radius: 50%;
-    background: #fff;
-    color: #111;
-    font-size: 9px;
-    font-weight: 800;
-    line-height: 1.1;
-    text-align: center;
 }
 .site-footer__title {
     font-size: 20px;

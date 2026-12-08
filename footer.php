@@ -39,12 +39,21 @@ $arena_social = array(
                 <div class="site-footer__badges">
                     <div>
                         <p class="site-footer__label"><?php esc_html_e('Terdaftar di', 'arena-wisata'); ?></p>
-                        <span class="badge-pill">ALPK3 INDONESIA</span>
+                        <span class="badge-logo badge-logo--pill">
+                            <img src="<?php echo esc_url(ARENA_THEME_URI . '/assets/images/alpk3.webp'); ?>"
+                                alt="ALPK3 Indonesia" loading="lazy">
+                        </span>
                     </div>
                     <div>
                         <p class="site-footer__label"><?php esc_html_e('Tersertifikasi', 'arena-wisata'); ?></p>
-                        <span class="badge-circle" title="ISO 9001:2015">ISO<br>9001</span>
-                        <span class="badge-circle" title="ISO 45001:2018">ISO<br>45001</span>
+                        <span class="badge-logo badge-logo--circle">
+                            <img src="<?php echo esc_url(ARENA_THEME_URI . '/assets/images/iso9001.webp'); ?>"
+                                alt="ISO 9001:2015" loading="lazy">
+                        </span>
+                        <span class="badge-logo badge-logo--circle">
+                            <img src="<?php echo esc_url(ARENA_THEME_URI . '/assets/images/iso45001.webp'); ?>"
+                                alt="ISO 45001:2018" loading="lazy">
+                        </span>
                     </div>
                 </div>
             </div>
