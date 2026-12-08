@@ -15,6 +15,7 @@ require_once ARENA_THEME_DIR . '/inc/helpers.php';
 require_once ARENA_THEME_DIR . '/inc/seeder.php';
 require_once ARENA_THEME_DIR . '/inc/catalog.php';
 require_once ARENA_THEME_DIR . '/inc/meta-boxes.php';
+require_once ARENA_THEME_DIR . '/inc/registration.php';
 
 /**
  * Theme supports, menus, image sizes.

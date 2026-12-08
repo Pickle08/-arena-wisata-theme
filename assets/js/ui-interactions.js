@@ -238,6 +238,79 @@
             });
         };
 
+        const alertBox = document.querySelector("[data-form-alert]");
+        let sending = false;
+
+        const showAlert = (type, message) => {
+            alertBox.className = `form-alert form-alert--${type}`;
+            alertBox.textContent = message;
+            alertBox.hidden = false;
+            alertBox.scrollIntoView({ behavior: "smooth", block: "center" });
+        };
+
+        const stepOf = (field) => steps.findIndex((s) => s.contains(field));
+
+        const sendForm = async () => {
+            if (sending) {
+                return;
+            }
+            sending = true;
+            const label = btnSubmit.textContent;
+            btnSubmit.disabled = true;
+            btnSubmit.textContent = "Mengirim...";
+            alertBox.hidden = true;
+
+            try {
+                const res = await fetch(form.getAttribute("action"), {
+                    method: "POST",
+                    body: new FormData(form),
+                    headers: {
+                        "X-Requested-With": "fetch",
+                        Accept: "application/json",
+                    },
+                    credentials: "same-origin",
+                });
+                const data = await res.json();
+
+                if (data.success) {
+                    form.reset();
+                    form.querySelectorAll("[data-label]").forEach((f) =>
+                        setError(f, ""),
+                    );
+                    goTo(0, "back");
+                    showAlert("success", data.message);
+                    return;
+                }
+
+                // Server-side field errors: show them and jump to the first bad field
+                let firstBad = null;
+                Object.entries(data.errors || {}).forEach(([id, msg]) => {
+                    const field = document.getElementById(id);
+                    if (field) {
+                        setError(field, msg);
+                        shake(field);
+                        firstBad = firstBad || field;
+                    }
+                });
+                showAlert(
+                    "error",
+                    data.message || "Terjadi kesalahan. Silakan coba lagi.",
+                );
+                if (firstBad) {
+                    goTo(stepOf(firstBad), "back", firstBad);
+                }
+            } catch (err) {
+                showAlert(
+                    "error",
+                    "Tidak dapat terhubung ke server. Periksa koneksi lalu coba lagi.",
+                );
+            } finally {
+                sending = false;
+                btnSubmit.disabled = false;
+                btnSubmit.textContent = label;
+            }
+        };
+
         btnPrev.addEventListener("click", () => goTo(current - 1, "back"));
 
         form.addEventListener("submit", (e) => {
@@ -265,7 +338,7 @@
                 }
             }
 
-            // All steps valid. Sending to the backend is added in the next step.
+            sendForm();
         });
 
         btnNext.addEventListener("click", () => form.requestSubmit());

@@ -55,7 +55,17 @@ $titles = wp_list_pluck(
                     <span data-progress-name>Kebutuhan Pelatihan</span>
                 </div>
 
-                <div class="form-alert" role="alert" hidden data-form-alert></div>
+                <?php $reg = arena_get_param('reg'); ?>
+                <div class="form-alert<?php echo 'success' === $reg ? ' form-alert--success' : ('failed' === $reg ? ' form-alert--error' : ''); ?>"
+                    role="alert" data-form-alert<?php echo $reg ? '' : ' hidden'; ?>>
+                    <?php
+                    if ('success' === $reg) {
+                        esc_html_e('Pendaftaran berhasil dikirim. Tim kami akan segera menghubungi Anda.', 'arena-wisata');
+                    } elseif ('failed' === $reg) {
+                        esc_html_e('Pendaftaran gagal dikirim. Periksa data Anda lalu coba lagi.', 'arena-wisata');
+                    }
+                    ?>
+                </div>
 
                 <form id="registration-form" class="multistep" method="post"
                     action="<?php echo esc_url(admin_url('admin-post.php')); ?>" novalidate data-multistep>
@@ -68,7 +78,8 @@ $titles = wp_list_pluck(
 
                     <fieldset class="step" data-step data-name="Kebutuhan Pelatihan">
                         <legend class="step__title" tabindex="-1">
-                            <?php esc_html_e('Informasi Pelatihan', 'arena-wisata'); ?></legend>
+                            <?php esc_html_e('Informasi Pelatihan', 'arena-wisata'); ?>
+                        </legend>
                         <div class="step__fields">
                             <?php
                             arena_form_field(
@@ -125,7 +136,8 @@ $titles = wp_list_pluck(
 
                     <fieldset class="step" data-step data-name="Kontak PIC" hidden>
                         <legend class="step__title" tabindex="-1">
-                            <?php esc_html_e('Data PIC / Kontak Perusahaan', 'arena-wisata'); ?></legend>
+                            <?php esc_html_e('Data PIC / Kontak Perusahaan', 'arena-wisata'); ?>
+                        </legend>
                         <div class="step__fields">
                             <?php
                             arena_form_field(
@@ -189,7 +201,8 @@ $titles = wp_list_pluck(
 
                     <fieldset class="step" data-step data-name="Preferensi & Ringkasan" hidden>
                         <legend class="step__title" tabindex="-1">
-                            <?php esc_html_e('Preferensi & Ringkasan', 'arena-wisata'); ?></legend>
+                            <?php esc_html_e('Preferensi & Ringkasan', 'arena-wisata'); ?>
+                        </legend>
                         <div class="step__fields">
                             <?php
                             arena_form_field(
