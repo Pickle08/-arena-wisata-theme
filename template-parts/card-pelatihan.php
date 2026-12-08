@@ -19,8 +19,8 @@ $arena_tanggal = arena_date_id(get_post_meta($arena_id, '_arena_tanggal_mulai', 
             <?php if (has_post_thumbnail()): ?>
                 <?php the_post_thumbnail('arena-card', array('alt' => '', 'loading' => 'lazy')); ?>
             <?php else: ?>
-                <img src="<?php echo esc_url(ARENA_THEME_URI . '/assets/images/placeholder.svg'); ?>" alt="" width="320"
-                    height="320" loading="lazy">
+                <img src="<?php echo esc_url(arena_thumb_url($arena_id)); ?>" alt="" width="320" height="320"
+                    loading="lazy">
             <?php endif; ?>
             <?php if ($arena_metode): ?>
                 <span

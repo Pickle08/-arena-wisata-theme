@@ -269,3 +269,67 @@ function arena_form_field(array $a)
     echo '<p class="field__error" id="' . esc_attr($id) . '-error" hidden></p>';
     echo '</div>';
 }
+
+/**
+ * Training title => image number (assets/images/pelatihan/<n>.webp).
+ * Used when a training has no Featured Image.
+ */
+function arena_training_images()
+{
+    return array(
+        'Pembinaan dan Sertifikasi Tenaga Kerja Bangunan Tinggi (TKBT) Tingkat 2 by KEMNAKER RI' => 7,
+        'Pelatihan Ahli K3 Umum' => 15,
+        'Ahli K3 Konstruksi' => 2,
+        'Ahli K3 Listrik' => 14,
+        'Ahli K3 Pesawat Angkat dan Angkut' => 10,
+        'Ahli K3 Lingkungan Kerja' => 13,
+        'Teknisi Rigging Dasar' => 33,
+        'Operator Forklift Bersertifikat' => 23,
+        'Petugas Pertolongan Pertama pada Kecelakaan (P3K)' => 24,
+        'Petugas Penanggulangan Kebakaran Kelas C' => 16,
+        'Ahli Muda K3 Konstruksi' => 12,
+        'Ahli K3 Kimia' => 11,
+        'Pengawas Operasional Pertama (POP)' => 6,
+        'Pengawas Operasional Madya (POM)' => 26,
+        'Auditor Internal SMK3' => 3,
+        'Manajemen Risiko Proyek Konstruksi' => 20,
+        'Leadership untuk Supervisor Lapangan' => 32,
+        'Dasar-Dasar Pengadaan Barang dan Jasa' => 25,
+        'Komunikasi Efektif di Tempat Kerja' => 17,
+        'Excel untuk Administrasi Proyek' => 1,
+        'Manajemen Waktu dan Prioritas' => 21,
+        'Pengelolaan Limbah B3 Dasar' => 19,
+        'Dasar Membaca Gambar Teknik' => 5,
+        'Budaya Keselamatan Kerja (Safety Culture)' => 30,
+        'Investigasi Insiden dan Root Cause Analysis' => 29,
+        'Manajemen Kontrak Proyek' => 18,
+        'Presentasi Teknis yang Efektif' => 27,
+        'Dasar-Dasar Manajemen Proyek' => 4,
+        'Pengantar ISO 45001' => 9,
+        'Pengantar ISO 14001' => 8,
+    );
+}
+
+/**
+ * Image URL for a training without Featured Image: by title, then by jenis
+ * (31 = generic Sertifikasi badge, 28 = generic Non Sertifikasi badge),
+ * then the neutral placeholder. 22 (MKP) is currently unused.
+ */
+function arena_thumb_url($post_id)
+{
+    $map = arena_training_images();
+    $title = get_post_field('post_title', $post_id); // Raw title, no display filters.
+
+    if (isset($map[$title])) {
+        $num = $map[$title];
+    } else {
+        $num = has_term('sertifikasi', 'jenis_pelatihan', $post_id) ? 31 : 28;
+    }
+
+    $rel = '/assets/images/pelatihan/' . (int) $num . '.webp';
+    if (file_exists(ARENA_THEME_DIR . $rel)) {
+        return ARENA_THEME_URI . $rel;
+    }
+
+    return ARENA_THEME_URI . '/assets/images/placeholder.svg';
+}

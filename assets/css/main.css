@@ -749,8 +749,8 @@ a.pagination__item--nav:hover {
 }
 .detail-hero__media img {
     width: 100%;
-    aspect-ratio: 16 / 10;
-    object-fit: cover;
+    max-height: 420px;
+    object-fit: contain;
 }
 
 /* Info band */

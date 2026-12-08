@@ -52,8 +52,8 @@ while (have_posts()):
                 <?php if (has_post_thumbnail()): ?>
                     <?php the_post_thumbnail('arena-hero', array('alt' => get_the_title())); ?>
                 <?php else: ?>
-                    <img src="<?php echo esc_url(ARENA_THEME_URI . '/assets/images/placeholder.svg'); ?>" alt="" width="320"
-                        height="320">
+                    <img src="<?php echo esc_url(arena_thumb_url($post_id)); ?>" alt="<?php echo esc_attr(get_the_title()); ?>"
+                        width="320" height="320">
                 <?php endif; ?>
             </div>
         </div>
@@ -219,8 +219,8 @@ while (have_posts()):
                 <div class="side-form__field">
                     <label for="r_judul"><?php esc_html_e('Judul Pelatihan', 'arena-wisata'); ?> <span class="req"
                             aria-hidden="true">*</span></label>
-                    <input type="text" id="r_judul" name="r_judul" value="<?php echo esc_attr(get_the_title()); ?>"
-                        readonly required>
+                    <input type="text" id="r_judul" name="r_judul" value="<?php echo esc_attr(get_the_title()); ?>" readonly
+                        required>
                 </div>
 
                 <div class="side-form__field">
