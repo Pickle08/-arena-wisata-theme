@@ -414,19 +414,16 @@ p {
     min-height: 460px;
     padding: calc(var(--header-h) + 40px) 0 72px;
     color: #fff;
-    background: linear-gradient(135deg, #0b1f4d 0%, #1b4aa6 100%) center / cover
-        no-repeat;
+    background:
+        linear-gradient(
+            90deg,
+            #061e47 35%,
+            rgba(6, 30, 71, 0.45) 70%,
+            rgba(6, 30, 71, 0.2) 100%
+        ),
+        url("../images/bg.webp") center right / cover no-repeat;
 }
-.hero::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-        180deg,
-        rgba(0, 17, 43, 0.35) 0%,
-        rgba(0, 17, 43, 0.75) 100%
-    );
-}
+
 .hero__inner {
     position: relative;
 }
@@ -656,6 +653,11 @@ a.pagination__item--nav:hover {
 @media (max-width: 1100px) {
     .card-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .hero {
+        background:
+            linear-gradient(180deg, rgba(6, 30, 71, 0.55) 0%, #061e47 100%),
+            url("../images/bg.webp") center / cover no-repeat;
     }
 }
 @media (max-width: 700px) {

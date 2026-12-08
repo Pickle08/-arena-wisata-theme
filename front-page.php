@@ -12,11 +12,6 @@ $filters = arena_get_filters();
 $selects = arena_filter_selects();
 $is_filtered = arena_is_filtered();
 
-$hero_file = ARENA_THEME_DIR . '/assets/images/hero.jpg';
-$hero_style = file_exists($hero_file)
-    ? 'background-image:url(' . esc_url(ARENA_THEME_URI . '/assets/images/hero.jpg') . ');'
-    : '';
-
 $sections = array(
     array(
         'slug' => 'sertifikasi',
@@ -72,7 +67,9 @@ $sections = array(
                             name="<?php echo esc_attr($select['name']); ?>" data-autosubmit>
                             <option value=""><?php echo esc_html($select['label']); ?></option>
                             <?php foreach ($select['options'] as $slug => $name): ?>
-                                <option value="<?php echo esc_attr($slug); ?>" <?php selected($select['selected'], $slug); ?>><?php echo esc_html($name); ?></option>
+                                <option value="<?php echo esc_attr($slug); ?>" <?php selected($select['selected'], $slug); ?>>
+                                    <?php echo esc_html($name); ?>
+                                </option>
                             <?php endforeach; ?>
                         </select>
                     </div>
@@ -111,7 +108,8 @@ $sections = array(
                     <?php arena_render_pagination($query, $section['param'], $section['slug']); ?>
                 <?php else: ?>
                     <p class="catalog-section__empty">
-                        <?php esc_html_e('Tidak ada pelatihan yang cocok dengan pencarian Anda.', 'arena-wisata'); ?></p>
+                        <?php esc_html_e('Tidak ada pelatihan yang cocok dengan pencarian Anda.', 'arena-wisata'); ?>
+                    </p>
                 <?php endif; ?>
             </div>
         </section>
