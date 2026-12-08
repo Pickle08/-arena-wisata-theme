@@ -11,11 +11,11 @@ $arena_address = 'No. 41/B1, Perum Nitikan Jaya Residence Jl. Nitikan Baru, Soro
 $arena_phone = '(0274) 422-1986';
 $arena_email = 'fresh_consultant@yahoo.com';
 $arena_social = array(
-    'LinkedIn' => array('in', '#'),
-    'Instagram' => array('ig', '#'),
-    'Facebook' => array('fb', '#'),
-    'YouTube' => array('yt', '#'),
-    'TikTok' => array('tt', '#'),
+    'LinkedIn' => array('linkedin.webp', '#'),
+    'Instagram' => array('instagram.webp', '#'),
+    'Facebook' => array('facebook.webp', '#'),
+    'YouTube' => array('youtube.webp', '#'),
+    'TikTok' => array('tiktok.webp', '#'),
 );
 ?>
 </main>
@@ -99,8 +99,12 @@ $arena_social = array(
             <p>Copyright <?php echo esc_html(gmdate('Y')); ?>. <?php echo esc_html($arena_company); ?></p>
             <ul class="social-list">
                 <?php foreach ($arena_social as $label => $item): ?>
-                    <li><a href="<?php echo esc_url($item[1]); ?>"
-                            aria-label="<?php echo esc_attr($label); ?>"><?php echo esc_html($item[0]); ?></a></li>
+                    <li>
+                        <a href="<?php echo esc_url($item[1]); ?>" aria-label="<?php echo esc_attr($label); ?>">
+                            <img src="<?php echo esc_url(ARENA_THEME_URI . '/assets/images/social/' . $item[0]); ?>" alt=""
+                                width="40" height="40" loading="lazy">
+                        </a>
+                    </li>
                 <?php endforeach; ?>
             </ul>
         </div>
