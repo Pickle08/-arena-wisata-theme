@@ -13,6 +13,7 @@ $arena_overlay = is_front_page();
 <head>
     <meta charset="<?php bloginfo('charset'); ?>">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script>document.documentElement.classList.add('js');</script>
     <?php wp_head(); ?>
 </head>
 

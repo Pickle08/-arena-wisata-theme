@@ -343,4 +343,38 @@
 
         btnNext.addEventListener("click", () => form.requestSubmit());
     }
+
+    // Scroll reveal with stagger
+    document
+        .querySelectorAll(
+            ".detail-section, .related__title, .catalog-section__title",
+        )
+        .forEach((el) => el.classList.add("reveal"));
+
+    const revealEls = document.querySelectorAll(".reveal");
+    if (revealEls.length) {
+        if (!("IntersectionObserver" in window)) {
+            revealEls.forEach((el) => el.classList.add("is-visible"));
+        } else {
+            const io = new IntersectionObserver(
+                (entries) => {
+                    let n = 0; // position within this batch -> stagger
+                    entries.forEach((entry) => {
+                        if (!entry.isIntersecting) {
+                            return;
+                        }
+                        entry.target.style.setProperty(
+                            "--reveal-delay",
+                            `${Math.min(n, 6) * 70}ms`,
+                        );
+                        entry.target.classList.add("is-visible");
+                        io.unobserve(entry.target);
+                        n++;
+                    });
+                },
+                { threshold: 0.12, rootMargin: "0px 0px -40px 0px" },
+            );
+            revealEls.forEach((el) => io.observe(el));
+        }
+    }
 })();
